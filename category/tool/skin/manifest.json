@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "id": "plg-skin",
+  "name": "主题皮肤",
+  "version": "1.0.0",
+  "author": "Perch 官方",
+  "category": "tool",
+  "icon": "icons/icon.svg",
+  "description": "四套调好的配色与气泡手感，设置里点一下就换，随时一键回到鱼窝原本的样子。只改颜色/圆角/字号。",
+  "runtime": "sandboxed-webview",
+  "entry": "panel/index.html",
+  "hostCompatibility": ">=0.3.0 <1.0.0",
+  "permissions": [
+    {
+      "id": "ui.slots",
+      "reason": "在设置里新增一整页「主题皮肤」"
+    },
+    {
+      "id": "ui.openPanel",
+      "reason": "点设置页里的入口时打开皮肤选择面板"
+    },
+    {
+      "id": "theme.patch",
+      "reason": "改强调色、气泡底色与圆角、消息字号（只在这几类 token 白名单内）"
+    },
+    {
+      "id": "hook.onStartup",
+      "reason": "启动后把你上次选的皮肤重新套上"
+    },
+    {
+      "id": "storage.local",
+      "reason": "记住你选的是哪一套皮肤"
+    }
+  ],
+  "slots": [
+    {
+      "id": "skin-page",
+      "at": "settings.page",
+      "kind": "page",
+      "icon": "wand",
+      "label": "主题皮肤",
+      "title": "主题皮肤：四套配色，一键换、一键还原"
+    }
+  ],
+  "hooks": ["onStartup"]
+}

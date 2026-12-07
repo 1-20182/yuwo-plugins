@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "id": "plg-templates",
+  "name": "快捷模板",
+  "version": "1.0.0",
+  "author": "Perch 官方",
+  "category": "chat",
+  "icon": "icons/icon.svg",
+  "description": "在输入框工具栏放一个模板按钮：点开就是分组好的常用说法，点一下写进草稿，还能接着改、能撤销。",
+  "runtime": "sandboxed-webview",
+  "entry": "panel/index.html",
+  "hostCompatibility": ">=0.3.0 <1.0.0",
+  "permissions": [
+    {
+      "id": "ui.slots",
+      "reason": "在输入框工具栏（chat.composer.toolbar）放一个模板按钮"
+    },
+    {
+      "id": "ui.openPanel",
+      "reason": "点模板按钮时打开模板面板"
+    },
+    {
+      "id": "ui.setDraft",
+      "reason": "把选中的模板写进输入框草稿（只写文字，不发送）"
+    },
+    {
+      "id": "ui.toast",
+      "reason": "写进草稿后弹一行提示"
+    },
+    {
+      "id": "storage.local",
+      "reason": "把你自己增删改过的模板存在本机"
+    }
+  ],
+  "slots": [
+    {
+      "id": "templates-button",
+      "at": "chat.composer.toolbar",
+      "kind": "icon",
+      "icon": "sparkles",
+      "label": "快捷模板",
+      "title": "快捷模板：把常用说法写进输入框",
+      "opens": "panel"
+    }
+  ],
+  "settings": [
+    {
+      "key": "appendMode",
+      "label": "写入方式（append=接着写，replace=整段替换）",
+      "type": "string",
+      "default": "append",
+      "maxLength": 8
+    }
+  ]
+}

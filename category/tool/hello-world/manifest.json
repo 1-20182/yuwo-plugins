@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "plg-hello-world",
+  "name": "你好，鱼窝",
+  "version": "1.0.0",
+  "author": "Perch 插件规范示例",
+  "category": "tool",
+  "icon": "icons/icon.svg",
+  "description": "最小沙箱插件骨架：在顶栏挂一枚问候状态条，演示 postMessage SDK 的握手、请求与优雅降级。",
+  "runtime": "sandboxed-webview",
+  "entry": "panel/index.html",
+  "hostCompatibility": ">=0.3.0 <1.0.0",
+  "permissions": [
+    { "id": "ui.topbar.status", "reason": "在顶栏显示一枚问候状态徽标" },
+    { "id": "storage.local", "reason": "记住你是否点击过问候按钮" }
+  ],
+  "slots": [
+    { "id": "topbar.status", "entry": "panel/index.html", "title": "问候状态条" }
+  ],
+  "settings": [
+    {
+      "key": "greeting",
+      "label": "问候语",
+      "type": "string",
+      "default": "你好，鱼窝 👋",
+      "maxLength": 40
+    }
+  ],
+  "aiAdaptation": {
+    "inspect": false,
+    "actions": []
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "id": "plg-layout",
+  "name": "布局实验",
+  "version": "1.0.0",
+  "author": "Perch 官方",
+  "category": "tool",
+  "icon": "icons/icon.svg",
+  "description": "在设置里加一页「布局实验」：三个开关（隐藏侧栏 / 隐藏图标栏 / 消息列宽度）演示 layout.patch，随时一键恢复默认布局。",
+  "runtime": "sandboxed-webview",
+  "entry": "panel/index.html",
+  "hostCompatibility": ">=0.3.0 <1.0.0",
+  "permissions": [
+    {
+      "id": "ui.slots",
+      "reason": "在设置里新增一整页「布局实验」（settings.page）"
+    },
+    {
+      "id": "ui.openPanel",
+      "reason": "点开布局实验时打开右侧抽屉"
+    },
+    {
+      "id": "layout.patch",
+      "reason": "改界面布局：只能改宿主暴露的锚点（侧栏 / 图标栏 / 主舞台 / 消息列 / 输入框），只能隐藏、折叠、调顺序、调宽度，不能注入 CSS"
+    },
+    {
+      "id": "storage.local",
+      "reason": "记住你上次开关的选择，重开面板还是那几项"
+    }
+  ],
+  "slots": [
+    {
+      "id": "layout-page",
+      "at": "settings.page",
+      "kind": "page",
+      "icon": "adjustments",
+      "label": "布局实验",
+      "title": "布局实验：用 layout.patch 改界面，随时恢复默认",
+      "opens": "panel"
+    },
+    {
+      "id": "layout-rail",
+      "at": "rail.bottom",
+      "kind": "icon",
+      "icon": "adjustments",
+      "label": "布局实验",
+      "title": "布局实验：改布局，随时恢复默认",
+      "opens": "panel"
+    }
+  ],
+  "settings": [
+    {
+      "key": "messagesWidth",
+      "label": "消息列宽度（px，320–1200）",
+      "type": "number",
+      "default": 720
+    }
+  ]
+}

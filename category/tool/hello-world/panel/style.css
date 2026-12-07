@@ -1,0 +1,25 @@
+/* 示例插件面板样式：尽量少依赖，遵守沙箱 CSP（无内联、无外链字体/脚本）。 */
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 8px;
+  font: 12px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #e8ecf1;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+#greetBtn {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+#greetBtn:disabled { opacity: 0.5; cursor: default; }
+#status { margin: 0; font-size: 11px; color: rgba(232, 236, 241, 0.7); }

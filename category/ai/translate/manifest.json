@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "id": "plg-translate",
+  "name": "翻译",
+  "version": "1.0.0",
+  "author": "Perch 官方",
+  "category": "ai",
+  "icon": "icons/icon.svg",
+  "description": "在输入框工具栏放一个翻译按钮：选好目标语言，点一下就把草稿译成英文/中文/日文写回输入框，还能只译你选中的那句。",
+  "runtime": "sandboxed-webview",
+  "entry": "panel/index.html",
+  "hostCompatibility": ">=0.3.0 <1.0.0",
+  "permissions": [
+    {
+      "id": "ui.slots",
+      "reason": "在输入框工具栏（chat.composer.toolbar）放一个翻译按钮"
+    },
+    {
+      "id": "ui.openPanel",
+      "reason": "点翻译按钮时打开语言选择小面板"
+    },
+    {
+      "id": "ui.getDraft",
+      "reason": "读取当前输入框草稿（只读文字，不读历史消息与附件内容）"
+    },
+    {
+      "id": "ui.setDraft",
+      "reason": "把译文写回输入框（replace 整段替换，可 Ctrl+Z 撤回）"
+    },
+    {
+      "id": "llm.call",
+      "reason": "调用你已经配置好的模型做翻译（额度由宿主兜住）"
+    },
+    {
+      "id": "storage.local",
+      "reason": "记住你上次选的目标语言与「只译选中」开关"
+    }
+  ],
+  "slots": [
+    {
+      "id": "translate-button",
+      "at": "chat.composer.toolbar",
+      "kind": "icon",
+      "icon": "translate",
+      "label": "翻译",
+      "title": "翻译：把草稿译成英文/中文/日文再写回输入框",
+      "opens": "panel"
+    }
+  ],
+  "settings": [
+    {
+      "key": "targetLang",
+      "label": "默认目标语言（en / zh / ja）",
+      "type": "string",
+      "default": "en",
+      "maxLength": 4
+    },
+    {
+      "key": "onlySelection",
+      "label": "默认只译选中（true / false）",
+      "type": "boolean",
+      "default": false
+    }
+  ]
+}

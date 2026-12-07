@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "id": "plg-stats",
+  "name": "数据面板",
+  "version": "1.0.0",
+  "author": "Perch 官方",
+  "category": "tool",
+  "icon": "icons/icon.svg",
+  "description": "在设置里加一页「数据面板」：只读本地数据库，列出你有多少个会话、多少条消息、最长的一次聊了多少句。全程只读，看不到任何密钥。",
+  "runtime": "sandboxed-webview",
+  "entry": "panel/index.html",
+  "hostCompatibility": ">=0.3.0 <1.0.0",
+  "permissions": [
+    {
+      "id": "ui.slots",
+      "reason": "在设置里新增一整页「数据面板」（settings.page）"
+    },
+    {
+      "id": "ui.openPanel",
+      "reason": "点开数据面板时打开右侧抽屉显示统计"
+    },
+    {
+      "id": "db.query",
+      "reason": "只读本地聊天数据库做统计：限表（messages/conversations/characters 等）、列级脱敏、最多 500 行、3 秒超时"
+    }
+  ],
+  "slots": [
+    {
+      "id": "stats-page",
+      "at": "settings.page",
+      "kind": "page",
+      "icon": "database",
+      "label": "数据面板",
+      "title": "数据面板：只读统计你的会话与消息",
+      "opens": "panel"
+    },
+    {
+      "id": "stats-rail",
+      "at": "rail.bottom",
+      "kind": "icon",
+      "icon": "database",
+      "label": "数据面板",
+      "title": "数据面板：只读统计你的会话与消息",
+      "opens": "panel"
+    }
+  ],
+  "settings": [
+    {
+      "key": "activeDays",
+      "label": "「最近活跃」统计几天（7 / 30 / 90）",
+      "type": "number",
+      "default": 7
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+/* 会话存档面板（默认离屏不可见）：仅供作者排查，跟随宿主深浅色。 */
+:root {
+  color-scheme: light dark;
+  --arc-fg: #e8ecf1;
+  --arc-muted: rgba(232, 236, 241, 0.62);
+}
+:root[data-theme='light'] {
+  --arc-fg: #24333a;
+  --arc-muted: rgba(36, 51, 58, 0.62);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 10px 12px;
+  font: 11.5px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--arc-fg);
+  background: transparent;
+}
+h1 { margin: 0 0 6px; font-size: 12px; }
+p { margin: 0 0 4px; color: var(--arc-muted); }
+.arc-last { color: var(--arc-fg); word-break: break-all; }

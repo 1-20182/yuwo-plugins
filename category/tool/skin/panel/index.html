@@ -1,0 +1,31 @@
+<!doctype html>
+<!--
+  主题皮肤 · 面板：四套预置皮肤 + 一键恢复默认。
+  只用 theme.patch 改颜色/圆角/字号，改不动布局；恢复默认走 theme.patch {clear:true}。
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>主题皮肤</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="skin-head">
+      <strong>主题皮肤</strong>
+      <span id="connState">连接中…</span>
+    </header>
+
+    <p class="skin-hint">点一套立刻生效（只改颜色、圆角、字号，不动布局）。</p>
+
+    <div id="skinList" class="skin-list"></div>
+
+    <footer class="skin-foot">
+      <button id="resetBtn" type="button" disabled>恢复默认</button>
+      <span id="activeLabel" class="skin-active">当前：跟随鱼窝</span>
+      <p id="resultLine" class="skin-result" role="status"></p>
+    </footer>
+
+    <script src="./main.js"></script>
+  </body>
+</html>

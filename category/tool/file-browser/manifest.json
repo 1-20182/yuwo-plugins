@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "plg-file-browser",
+  "name": "本地文件",
+  "version": "1.0.0",
+  "author": "Perch 插件规范示例",
+  "category": "tool",
+  "icon": "icons/icon.svg",
+  "description": "只读浏览你授权的一个本地目录：目录列表加文本预览。读哪个目录由你确认，边界由宿主看门。",
+  "runtime": "sandboxed-webview",
+  "entry": "panel/index.html",
+  "hostCompatibility": ">=0.3.0 <1.0.0",
+  "permissions": [
+    { "id": "fs.read", "reason": "读取你在权限卡中指定的那一个目录（只读，单文件 ≤ 1 MiB）" },
+    { "id": "ui.drawer.panel", "reason": "在主界面右侧抽屉里打开文件面板" }
+  ],
+  "slots": [
+    { "id": "drawer.panel", "entry": "panel/index.html", "title": "本地文件" }
+  ],
+  "settings": [
+    {
+      "key": "rootDir",
+      "label": "读取目录（只读，例如 E:/notes）",
+      "type": "string",
+      "default": "",
+      "maxLength": 260
+    }
+  ],
+  "aiAdaptation": {
+    "inspect": false,
+    "actions": []
+  }
+}

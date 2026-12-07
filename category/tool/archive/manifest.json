@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 2,
+  "id": "plg-archive",
+  "name": "会话存档",
+  "version": "1.0.0",
+  "author": "Perch 官方",
+  "category": "tool",
+  "icon": "icons/icon.svg",
+  "description": "把每条对话自动存成按天分文件的 Markdown，落在你自己选的目录里。只写不删，随时关掉。",
+  "runtime": "sandboxed-webview",
+  "entry": "panel/index.html",
+  "hostCompatibility": ">=0.3.0 <1.0.0",
+  "permissions": [
+    {
+      "id": "hook.onReceive",
+      "reason": "收到 AI 回复后把这条回复追加进当天的存档文件"
+    },
+    {
+      "id": "hook.afterSend",
+      "reason": "开启「包含我的消息」时，把你的发言也一起存档"
+    },
+    {
+      "id": "fs.write",
+      "reason": "在你亲自选定的目录里新建/覆盖当天的 Markdown 文件（只能写、不能删）"
+    },
+    {
+      "id": "ui.toast",
+      "reason": "存档完成后弹一行提示（可在设置里关掉）"
+    },
+    {
+      "id": "storage.local",
+      "reason": "在本机暂存当天已存档的条目，重启后再写入不会丢"
+    }
+  ],
+  "hooks": ["onReceive", "afterSend"],
+  "settings": [
+    {
+      "key": "enabled",
+      "label": "自动存档",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "rootDir",
+      "label": "存档目录（只能在这里写入）",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "key": "includeUser",
+      "label": "包含我的消息",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "notify",
+      "label": "存档后提示",
+      "type": "boolean",
+      "default": true
+    }
+  ]
+}

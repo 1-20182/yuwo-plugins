@@ -1,0 +1,38 @@
+<!doctype html>
+<!--
+  快捷模板面板：只通过 postMessage SDK 与宿主通信（docs/插件制作规范.md §6）。
+  职责：展示分组模板 → 点击写进输入框草稿（ui.setDraft）→ 提示已写入。
+  模板可在面板里增删（存 storage.local），不碰宿主代码。
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>快捷模板</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="tpl-head">
+      <strong>快捷模板</strong>
+      <span id="connState">连接中…</span>
+    </header>
+
+    <p class="tpl-hint">点一条就写进输入框草稿，不发送；写错了按 Ctrl+Z 撤回。</p>
+
+    <div id="groups" class="tpl-groups"></div>
+
+    <form id="addForm" class="tpl-add" hidden>
+      <input id="addText" type="text" maxlength="120" placeholder="新模板内容…" />
+      <select id="addGroup"></select>
+      <button type="submit">添加</button>
+    </form>
+
+    <footer class="tpl-foot">
+      <button id="editBtn" type="button" disabled>编辑模板</button>
+      <button id="resetBtn" type="button" disabled>恢复默认模板</button>
+      <p id="resultLine" class="tpl-result" role="status"></p>
+    </footer>
+
+    <script src="./main.js"></script>
+  </body>
+</html>

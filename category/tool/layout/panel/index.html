@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+  布局实验：唯一能力是 layout.patch（外加 storage.local 记偏好）。
+  只能改宿主暴露的五个锚点，只能 hide / collapse / order / width ——
+  面板里没有一行 CSS，也写不出选择器。
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>布局实验</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="ly-head">
+      <strong>布局实验</strong>
+      <span id="connState">连接中…</span>
+    </header>
+
+    <p class="ly-hint">
+      只改宿主暴露的锚点（rail / sidebar / stage / messages / composer），
+      只能隐藏、折叠、调顺序、调宽度。插件写不了 CSS。
+    </p>
+
+    <section class="ly-list">
+      <label class="ly-row">
+        <span class="ly-row-main">
+          <strong>隐藏会话侧栏</strong>
+          <small><code>sidebar</code> · hide</small>
+        </span>
+        <input id="toggleSidebar" type="checkbox" />
+      </label>
+
+      <label class="ly-row">
+        <span class="ly-row-main">
+          <strong>隐藏左侧图标栏</strong>
+          <small><code>rail</code> · hide</small>
+        </span>
+        <input id="toggleRail" type="checkbox" />
+      </label>
+
+      <label class="ly-row ly-row--stack">
+        <span class="ly-row-main">
+          <strong>消息列窄一点</strong>
+          <small><code>messages</code> · width 620px</small>
+        </span>
+        <span class="ly-row-ctrl">
+          <input id="toggleNarrow" type="checkbox" />
+        </span>
+      </label>
+    </section>
+
+    <div class="ly-actions">
+      <button id="applyBtn" type="button" class="ly-go" disabled>应用布局</button>
+      <button id="clearBtn" type="button" class="ly-ghost" disabled>交还控制权</button>
+    </div>
+
+    <p id="resultLine" class="ly-result" role="status"></p>
+    <p id="metaLine" class="ly-meta"></p>
+
+    <script src="./main.js"></script>
+  </body>
+</html>

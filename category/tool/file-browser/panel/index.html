@@ -1,0 +1,53 @@
+<!doctype html>
+<!--
+  本地文件插件面板：只读浏览用户授权的一个目录。
+  所有文件访问都通过 postMessage 请求宿主（docs/插件制作规范.md §6），
+  插件自己拿不到任何路径读取能力，也看不到绝对路径（只见目录名）。
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>本地文件</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="fb-shell">
+      <header class="fb-head">
+        <nav class="fb-crumbs" id="crumbs" aria-label="路径">
+          <span class="fb-crumb is-root" id="crumbRoot">未授权目录</span>
+        </nav>
+        <div class="fb-head-meta">
+          <span class="fb-pill" id="countPill">—</span>
+          <button type="button" class="fb-ghost" id="refreshBtn" title="重新读取目录">刷新</button>
+        </div>
+      </header>
+
+      <div class="fb-body">
+        <section class="fb-list" id="listPane" aria-label="文件列表">
+          <ul class="fb-entries" id="entries"></ul>
+          <div class="fb-empty" id="listEmpty">
+            <span class="fb-bubble" aria-hidden="true"></span>
+            <p id="listHint">正在连接宿主…</p>
+          </div>
+        </section>
+
+        <section class="fb-preview" id="previewPane" aria-label="文本预览">
+          <div class="fb-preview-head">
+            <strong id="previewName">未选择文件</strong>
+            <span class="fb-preview-size" id="previewSize"></span>
+          </div>
+          <pre class="fb-preview-text" id="previewText">左侧选一个文件，这里显示文本内容。</pre>
+          <p class="fb-preview-note" id="previewNote">只读 · 单文件上限 1 MiB · 二进制文件不支持预览</p>
+        </section>
+      </div>
+
+      <footer class="fb-foot">
+        <span class="fb-dot" id="stateDot" data-state="idle"></span>
+        <span id="statusLine">等待宿主握手</span>
+        <span class="fb-credit">fs.read · 只读</span>
+      </footer>
+    </div>
+    <script src="./main.js"></script>
+  </body>
+</html>

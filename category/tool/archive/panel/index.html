@@ -1,0 +1,21 @@
+<!doctype html>
+<!--
+  会话存档 · 沙箱入口。
+  这个插件没有任何挂载点（不往界面里放东西），面板只在离屏 1×1 里跑逻辑：
+  接 onReceive / afterSend 钩子 → 写当天 Markdown → 提示。
+  仍然给一个最小状态页，方便插件作者排查（宿主关闭时它是不可见的）。
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>会话存档</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <h1>会话存档</h1>
+    <p id="connState">连接中…</p>
+    <p id="lastArchive" class="arc-last"></p>
+    <script src="./main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<!--
+  数据面板：只通过 postMessage SDK 与宿主通信（docs/插件制作规范.md §6）。
+  全程只读：db.query 由 Rust 侧强制「白名单表 + 列脱敏 + 最多 500 行 + 3s 超时」，
+  面板里拿不到任何密钥、也写不进数据库。
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>数据面板</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="st-head">
+      <strong>数据面板</strong>
+      <span id="connState">连接中…</span>
+    </header>
+
+    <p class="st-hint">
+      只读统计：<code>db.query</code> 限表、脱敏、最多 500 行、3 秒超时。看不到任何密钥。
+    </p>
+
+    <section id="cards" class="st-cards" aria-live="polite">
+      <article class="st-card" data-card="conversations">
+        <span class="st-card-label">会话</span>
+        <strong class="st-card-value" id="statConversations">—</strong>
+      </article>
+      <article class="st-card" data-card="messages">
+        <span class="st-card-label">消息</span>
+        <strong class="st-card-value" id="statMessages">—</strong>
+      </article>
+      <article class="st-card" data-card="companions">
+        <span class="st-card-label">伙伴</span>
+        <strong class="st-card-value" id="statCompanions">—</strong>
+      </article>
+      <article class="st-card" data-card="longest">
+        <span class="st-card-label">最长会话</span>
+        <strong class="st-card-value" id="statLongest">—</strong>
+      </article>
+    </section>
+
+    <section class="st-block">
+      <div class="st-block-head">
+        <strong>最长的那次聊天</strong>
+        <span id="longestTitle" class="st-block-sub"></span>
+      </div>
+      <p id="longestLine" class="st-block-body">（还没查到）</p>
+    </section>
+
+    <section class="st-block">
+      <div class="st-block-head">
+        <strong>消息角色</strong>
+        <span class="st-block-sub">user / assistant 各多少条</span>
+      </div>
+      <ul id="roleList" class="st-role-list"></ul>
+    </section>
+
+    <button id="refreshBtn" type="button" class="st-go" disabled>刷新统计</button>
+    <p id="resultLine" class="st-result" role="status"></p>
+    <p id="metaLine" class="st-meta"></p>
+
+    <script src="./main.js"></script>
+  </body>
+</html>

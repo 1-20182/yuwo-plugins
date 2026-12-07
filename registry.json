@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "name": "鱼窝官方插件仓库",
+  "description": "鱼窝（Perch）官方插件源。客户端按 sources 顺序尝试，GitHub 不可达时自动切国内镜像。",
+  "owner": "1-20182",
+  "repo": "yuwo-plugins",
+  "branch": "main",
+  "sources": [
+    {
+      "id": "github",
+      "label": "GitHub 主源",
+      "baseUrl": "https://raw.githubusercontent.com/1-20182/yuwo-plugins/main",
+      "priority": 1
+    },
+    {
+      "id": "jsdmirror-cn",
+      "label": "国内镜像（jsDelivr 国内节点）",
+      "baseUrl": "https://cdn.jsdmirror.com/gh/1-20182/yuwo-plugins@main",
+      "priority": 2,
+      "note": "实测 200；国内直连可用；仅在 GitHub 主源超时/失败时切换"
+    },
+    {
+      "id": "ghproxy-cn",
+      "label": "国内镜像（GHProxy）",
+      "baseUrl": "https://ghproxy.net/https://raw.githubusercontent.com/1-20182/yuwo-plugins/main",
+      "priority": 3,
+      "note": "备用镜像，实测 200；raw 路径与 GitHub 主源一致"
+    }
+  ],
+  "catalog": "catalog.json",
+  "fallbackPolicy": {
+    "mode": "onFailure",
+    "timeoutMs": 8000,
+    "retryMainOnce": true
+  }
+}

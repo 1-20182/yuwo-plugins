@@ -1,0 +1,45 @@
+<!doctype html>
+<!--
+  翻译面板：只通过 postMessage SDK 与宿主通信（docs/插件制作规范.md §6）。
+  流程：ui.getDraft 读草稿 → llm.call 走宿主已配置的模型 → ui.setDraft(replace) 写回。
+  面板里没有任何 Key、没有任何外网请求：模型由宿主代发，额度由宿主兜住。
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>翻译</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="tr-head">
+      <strong>翻译</strong>
+      <span id="connState">连接中…</span>
+    </header>
+
+    <p class="tr-hint">读当前草稿 → 译好 → 整段写回输入框（可 Ctrl+Z 撤回），不发送。</p>
+
+    <section class="tr-langs" id="langs" role="radiogroup" aria-label="目标语言">
+      <button type="button" class="tr-lang is-on" data-lang="en" role="radio" aria-checked="true">英文</button>
+      <button type="button" class="tr-lang" data-lang="zh" role="radio" aria-checked="false">中文</button>
+      <button type="button" class="tr-lang" data-lang="ja" role="radio" aria-checked="false">日文</button>
+    </section>
+
+    <label class="tr-toggle">
+      <input id="onlySelection" type="checkbox" />
+      <span>只译选中<s id="selHint">（先在输入框里选中一段）</s></span>
+    </label>
+
+    <div class="tr-preview">
+      <div class="tr-preview-head">输入框当前草稿</div>
+      <p id="draftPreview" class="tr-preview-body">（还没有草稿）</p>
+    </div>
+
+    <button id="translateBtn" type="button" class="tr-go" disabled>翻译并写回</button>
+
+    <p id="resultLine" class="tr-result" role="status"></p>
+    <p id="metaLine" class="tr-meta"></p>
+
+    <script src="./main.js"></script>
+  </body>
+</html>

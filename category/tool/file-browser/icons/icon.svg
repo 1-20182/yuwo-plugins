@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="本地文件插件图标">
+  <defs>
+    <linearGradient id="whale" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8FD3EC" />
+      <stop offset="1" stop-color="#4F9FC6" />
+    </linearGradient>
+  </defs>
+  <!-- 气泡 -->
+  <circle cx="49" cy="15" r="4" fill="#BFE6F5" />
+  <circle cx="56" cy="24" r="2.5" fill="#D9F0FA" />
+  <circle cx="44" cy="9" r="1.8" fill="#D9F0FA" />
+  <!-- 鲸鱼身体 -->
+  <path d="M12 36c0-9 7.6-16 17-16 8.6 0 15 4.6 17 11 .6 1.9 1 3.4 3.4 3.4 2.2 0 3.2-1.3 4.4-1.3 1.1 0 1.7.8 1.7 1.8 0 3.6-3.6 6.3-7.4 6.3-1.4 0-2.4-.3-3.4-.8-2.6 5.2-8.3 8.6-15 8.6-9.9 0-17.7-5.9-17.7-13Z" fill="url(#whale)" />
+  <!-- 腹部 -->
+  <path d="M19 41c3 3.2 7.6 5.1 12.7 5.1 5.8 0 10.9-2.4 13.8-6.2-2.4 4.6-7.7 7.6-14 7.6-5 0-9.5-2.2-12.5-6.5Z" fill="#EAF7FC" />
+  <!-- 眼睛 -->
+  <circle cx="33" cy="32" r="2.2" fill="#1E4C63" />
+  <!-- 尾鳍 -->
+  <path d="M12 34c-3.6-2-6-5.4-6-8.6 2.2 1 4.2 1.4 6 1.4-1.4-2.2-2-4.6-1.6-7 2.8 2 5 4.6 6.2 7.6" fill="none" stroke="#7BC3E2" stroke-width="3" stroke-linecap="round" />
+</svg>

@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-06T14:23:58.193Z",
+  "plugins": [
+    {
+      "slug": "file-browser",
+      "id": "plg-file-browser",
+      "name": "本地文件",
+      "version": "1.0.0",
+      "author": "Perch 插件规范示例",
+      "category": "tool",
+      "description": "只读浏览你授权的一个本地目录：目录列表加文本预览。读哪个目录由你确认，边界由宿主看门。",
+      "runtime": "sandboxed-webview",
+      "permissions": [
+        {
+          "id": "fs.read",
+          "reason": "读取你在权限卡中指定的那一个目录（只读，单文件 ≤ 1 MiB）"
+        },
+        {
+          "id": "ui.drawer.panel",
+          "reason": "在主界面右侧抽屉里打开文件面板"
+        }
+      ],
+      "slots": [
+        "drawer.panel"
+      ],
+      "icon": "plugins/file-browser/icons/icon.svg",
+      "package": "plugins/packages/file-browser.perch-plugin",
+      "sizeBytes": 29671,
+      "fileCount": 5
+    },
+    {
+      "slug": "hello-world",
+      "id": "plg-hello-world",
+      "name": "你好，鱼窝",
+      "version": "1.0.0",
+      "author": "Perch 插件规范示例",
+      "category": "tool",
+      "description": "最小沙箱插件骨架：在顶栏挂一枚问候状态条，演示 postMessage SDK 的握手、请求与优雅降级。",
+      "runtime": "sandboxed-webview",
+      "permissions": [
+        {
+          "id": "ui.topbar.status",
+          "reason": "在顶栏显示一枚问候状态徽标"
+        },
+        {
+          "id": "storage.local",
+          "reason": "记住你是否点击过问候按钮"
+        }
+      ],
+      "slots": [
+        "topbar.status"
+      ],
+      "icon": "plugins/hello-world/icons/icon.svg",
+      "package": "plugins/packages/hello-world.perch-plugin",
+      "sizeBytes": 6821,
+      "fileCount": 5
+    },
+    {
+      "slug": "templates",
+      "id": "plg-templates",
+      "name": "快捷模板",
+      "version": "1.0.0",
+      "author": "Perch 官方",
+      "category": "chat",
+      "description": "在输入框工具栏放一个模板按钮：点开就是分组好的常用说法，点一下写进草稿，还能接着改、能撤销。",
+      "runtime": "sandboxed-webview",
+      "permissions": [
+        {
+          "id": "ui.slots",
+          "reason": "在输入框工具栏（chat.composer.toolbar）放一个模板按钮"
+        },
+        {
+          "id": "ui.openPanel",
+          "reason": "点模板按钮时打开模板面板"
+        },
+        {
+          "id": "ui.setDraft",
+          "reason": "把选中的模板写进输入框草稿（只写文字，不发送）"
+        },
+        {
+          "id": "ui.toast",
+          "reason": "写进草稿后弹一行提示"
+        },
+        {
+          "id": "storage.local",
+          "reason": "把你自己增删改过的模板存在本机"
+        }
+      ],
+      "slots": [
+        "templates-button"
+      ],
+      "icon": "plugins/templates/icons/icon.svg",
+      "package": "plugins/packages/templates.perch-plugin",
+      "sizeBytes": 14491,
+      "fileCount": 5
+    },
+    {
+      "slug": "archive",
+      "id": "plg-archive",
+      "name": "会话存档",
+      "version": "1.0.0",
+      "author": "Perch 官方",
+      "category": "tool",
+      "description": "把每条对话自动存成按天分文件的 Markdown，落在你自己选的目录里。只写不删，随时关掉。",
+      "runtime": "sandboxed-webview",
+      "permissions": [
+        {
+          "id": "hook.onReceive",
+          "reason": "收到 AI 回复后把这条回复追加进当天的存档文件"
+        },
+        {
+          "id": "hook.afterSend",
+          "reason": "开启「包含我的消息」时，把你的发言也一起存档"
+        },
+        {
+          "id": "fs.write",
+          "reason": "在你亲自选定的目录里新建/覆盖当天的 Markdown 文件（只能写、不能删）"
+        },
+        {
+          "id": "ui.toast",
+          "reason": "存档完成后弹一行提示（可在设置里关掉）"
+        },
+        {
+          "id": "storage.local",
+          "reason": "在本机暂存当天已存档的条目，重启后再写入不会丢"
+        }
+      ],
+      "slots": [],
+      "icon": "plugins/archive/icons/icon.svg",
+      "package": "plugins/packages/archive.perch-plugin",
+      "sizeBytes": 11253,
+      "fileCount": 5
+    },
+    {
+      "slug": "skin",
+      "id": "plg-skin",
+      "name": "主题皮肤",
+      "version": "1.0.0",
+      "author": "Perch 官方",
+      "category": "tool",
+      "description": "四套调好的配色与气泡手感，设置里点一下就换，随时一键回到鱼窝原本的样子。只改颜色/圆角/字号。",
+      "runtime": "sandboxed-webview",
+      "permissions": [
+        {
+          "id": "ui.slots",
+          "reason": "在设置里新增一整页「主题皮肤」"
+        },
+        {
+          "id": "ui.openPanel",
+          "reason": "点设置页里的入口时打开皮肤选择面板"
+        },
+        {
+          "id": "theme.patch",
+          "reason": "改强调色、气泡底色与圆角、消息字号（只在这几类 token 白名单内）"
+        },
+        {
+          "id": "hook.onStartup",
+          "reason": "启动后把你上次选的皮肤重新套上"
+        },
+        {
+          "id": "storage.local",
+          "reason": "记住你选的是哪一套皮肤"
+        }
+      ],
+      "slots": [
+        "skin-page"
+      ],
+      "icon": "plugins/skin/icons/icon.svg",
+      "package": "plugins/packages/skin.perch-plugin",
+      "sizeBytes": 14547,
+      "fileCount": 5
+    },
+    {
+      "slug": "translate",
+      "id": "plg-translate",
+      "name": "翻译",
+      "version": "1.0.0",
+      "author": "Perch 官方",
+      "category": "ai",
+      "description": "在输入框工具栏放一个翻译按钮：选好目标语言，点一下就把草稿译成英文/中文/日文写回输入框，还能只译你选中的那句。",
+      "runtime": "sandboxed-webview",
+      "permissions": [
+        {
+          "id": "ui.slots",
+          "reason": "在输入框工具栏（chat.composer.toolbar）放一个翻译按钮"
+        },
+        {
+          "id": "ui.openPanel",
+          "reason": "点翻译按钮时打开语言选择小面板"
+        },
+        {
+          "id": "ui.getDraft",
+          "reason": "读取当前输入框草稿（只读文字，不读历史消息与附件内容）"
+        },
+        {
+          "id": "ui.setDraft",
+          "reason": "把译文写回输入框（replace 整段替换，可 Ctrl+Z 撤回）"
+        },
+        {
+          "id": "llm.call",
+          "reason": "调用你已经配置好的模型做翻译（额度由宿主兜住）"
+        },
+        {
+          "id": "storage.local",
+          "reason": "记住你上次选的目标语言与「只译选中」开关"
+        }
+      ],
+      "slots": [
+        "translate-button"
+      ],
+      "icon": "plugins/translate/icons/icon.svg",
+      "package": "plugins/packages/translate.perch-plugin",
+      "sizeBytes": 20736,
+      "fileCount": 5
+    },
+    {
+      "slug": "stats",
+      "id": "plg-stats",
+      "name": "数据面板",
+      "version": "1.0.0",
+      "author": "Perch 官方",
+      "category": "tool",
+      "description": "在设置里加一页「数据面板」：只读本地数据库，列出你有多少个会话、多少条消息、最长的一次聊了多少句。全程只读，看不到任何密钥。",
+      "runtime": "sandboxed-webview",
+      "permissions": [
+        {
+          "id": "ui.slots",
+          "reason": "在设置里新增一整页「数据面板」（settings.page）"
+        },
+        {
+          "id": "ui.openPanel",
+          "reason": "点开数据面板时打开右侧抽屉显示统计"
+        },
+        {
+          "id": "db.query",
+          "reason": "只读本地聊天数据库做统计：限表（messages/conversations/characters 等）、列级脱敏、最多 500 行、3 秒超时"
+        }
+      ],
+      "slots": [
+        "stats-page",
+        "stats-rail"
+      ],
+      "icon": "plugins/stats/icons/icon.svg",
+      "package": "plugins/packages/stats.perch-plugin",
+      "sizeBytes": 18228,
+      "fileCount": 5
+    },
+    {
+      "slug": "layout",
+      "id": "plg-layout",
+      "name": "布局实验",
+      "version": "1.0.0",
+      "author": "Perch 官方",
+      "category": "tool",
+      "description": "在设置里加一页「布局实验」：三个开关（隐藏侧栏 / 隐藏图标栏 / 消息列宽度）演示 layout.patch，随时一键恢复默认布局。",
+      "runtime": "sandboxed-webview",
+      "permissions": [
+        {
+          "id": "ui.slots",
+          "reason": "在设置里新增一整页「布局实验」（settings.page）"
+        },
+        {
+          "id": "ui.openPanel",
+          "reason": "点开布局实验时打开右侧抽屉"
+        },
+        {
+          "id": "layout.patch",
+          "reason": "改界面布局：只能改宿主暴露的锚点（侧栏 / 图标栏 / 主舞台 / 消息列 / 输入框），只能隐藏、折叠、调顺序、调宽度，不能注入 CSS"
+        },
+        {
+          "id": "storage.local",
+          "reason": "记住你上次开关的选择，重开面板还是那几项"
+        }
+      ],
+      "slots": [
+        "layout-page",
+        "layout-rail"
+      ],
+      "icon": "plugins/layout/icons/icon.svg",
+      "package": "plugins/packages/layout.perch-plugin",
+      "sizeBytes": 14372,
+      "fileCount": 5
+    }
+  ]
+}
